@@ -1,0 +1,31 @@
+[user]
+	name = Samit Mohan
+	email = samitmohan@gmail.com
+
+[credential]
+	helper = osxkeychain
+
+[core]
+	excludesfile = /Users/samit/config-repo/git/ignore
+	autocrlf = input
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = true
+
+[push]
+	autoSetupRemote = true
+
+[rebase]
+	autoStash = true
+
+[alias]
+	st = status -sb
+	co = checkout
+	br = branch
+	lg = log --oneline --graph --decorate --all
+	undo = reset HEAD~1 --mixed
+	wip = commit -am "wip"
+	aliases = config --get-regexp alias

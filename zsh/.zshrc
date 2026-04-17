@@ -1,98 +1,136 @@
+typeset -U PATH path   # deduplicate PATH automatically
 autoload -U colors && colors
-bindkey -e
-PS1="%{$fg[magenta]%}%~%{$fg[red]%} %{$reset_color%}$%b "
-source <(fzf --zsh)
-finder() {
-    open .
-}
-mkcd() {
-  mkdir -p "$1" && cd "$1"
-}
+autoload -U compinit && compinit
+autoload edit-command-line
+zmodload zsh/complist
 
-zle -N finder
-bindkey '^f' finder
-normalize() {
-  ffmpeg -i "$1" -af loudnorm=I=-14:TP=-1.0:LRA=11 -c:v copy -c:a aac -b:a 192k output.mp4
-}
+if [[ -t 0 ]]; then
+  bindkey -e
+  zle -N edit-command-line
+  bindkey '^Xe' edit-command-line
+  zle -N finder
+  bindkey '^f' finder
+fi
+
+# --- Options ---
+setopt PROMPT_SUBST
+setopt AUTO_CD              # type dir name to cd into it
+setopt NO_BEEP
+setopt CORRECT              # spell correction on commands
+setopt GLOB_DOTS            # include dotfiles in globs
+
+# --- History ---
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY        # sync across sessions
+setopt HIST_IGNORE_DUPS     # no consecutive duplicates
+setopt HIST_IGNORE_SPACE    # commands starting with space not saved
+setopt HIST_EXPIRE_DUPS_FIRST
+setopt HIST_VERIFY          # expand !! before executing
+export HISTIGNORE='exit:cd:ls:bg:fg:history:f:fd:vim'
+
+# --- Completion ---
 _comp_options+=(globdots)
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*:descriptions' format '%F{yellow}-- %d --%f'
 
-export PATH="/Users/$USER/.local/share/bob/nvim-bin/:$PATH"
-export PATH="/Users/$USER/Library/Python/3.9/bin/:$PATH"
-export PATH="/Users/$USER/.local/bin:$PATH"
-export RIPGREP_CONFIG_PATH="/Users/$USER/.config/ripgrep/rgrc"
+# --- Prompt ---
+_git_branch() {
+  git branch 2>/dev/null | awk '/^\*/ {print " " $2}'
+}
+PS1="%{$fg[magenta]%}%~%{$fg[cyan]%}\$(_git_branch)%{$fg[red]%} %{$reset_color%}$%b "
+
+# --- Environment ---
+export PATH="$HOME/.local/share/bob/nvim-bin/:$PATH"
+export PATH="$HOME/Library/Python/3.9/bin/:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.bun/bin:$PATH"
+export PATH="$HOME/.config/emacs/bin/:$PATH"
+export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/rgrc"
 export EDITOR="nvim"
 export MANPAGER="nvim +Man!"
 export MAILSYNC_MUTE=1
-export HISTIGNORE='exit:cd:ls:bg:fg:history:f:fd:vim'
-export GG_HOME=~/documents/work
-export GG_HOME=${GG_HOME} 
-export GG_API=${GG_HOME}/gg-api 
-export GG_WEB=${GG_HOME}/esports-web/gg-web 
-export GG_EW=${GG_HOME}/esports-web 
-export GG_GCP_USERNAME="sylvan" 
-export NODE_ENV=development 
-export PATH=${GG_API}/ops/bin:$PATH
-export PATH="/opt/homebrew/opt/php@7.4/bin:$PATH" 
+export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
 
-autoload -U compinit && compinit
-autoload -U colors && colors
-autoload edit-command-line
-zmodload zsh/complist
-zle -N edit-command-line
-bindkey '^Xe' edit-command-line
+# --- Tools ---
+# Cache fzf init - regenerate only when fzf binary changes
+_fzf_cache=~/.cache/fzf-init.zsh
+if [[ ! -f "$_fzf_cache" || "$(command -v fzf)" -nt "$_fzf_cache" ]]; then
+  fzf --zsh > "$_fzf_cache"
+fi
+source "$_fzf_cache"
 eval "$(zoxide init zsh)"
 
+# --- NVM (lazy loaded) ---
 lazy_load_nvm() {
-  unset -f node nvm
+  unset -f node nvm npm
   export NVM_DIR=~/.nvm
   [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
+  [[ -s "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
+}
+node() { lazy_load_nvm; node "$@" }
+nvm()  { lazy_load_nvm; nvm "$@" }
+npm()  { lazy_load_nvm; npm "$@" }
+
+# --- Functions ---
+finder() { open . }
+mkcd()   { mkdir -p "$1" && cd "$1" }
+normalize() {
+  ffmpeg -i "$1" -af loudnorm=I=-14:TP=-1.0:LRA=11 -c:v copy -c:a aac -b:a 192k output.mp4
 }
 
-node() {
-  lazy_load_nvm
-  node $@
-}
-
-nvm() {
-  lazy_load_nvm
-  node $@
-}
-
-if [ -f '/Users/$USER/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/$USER/google-cloud-sdk/path.zsh.inc'; fi
-if [ -f '/Users/$USER/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/$USER/google-cloud-sdk/completion.zsh.inc'; fi
-
-alias love="/Applications/love.app/Contents/MacOS/love"
-alias cmake="cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+# --- Aliases ---
+alias cat="bat --paging=never"
 alias venv="source .venv/bin/activate"
 alias vim="nvim"
 alias vi="nvim"
-alias im="nvim"
-alias nm="neomutt"
-alias p="poetry"
-alias mb="~/Documents/projects/microbrew/target/debug/microbrew" 
-alias yt="lux" 
-alias dl="lux" 
-alias dl-audio="yt-dlp -x --audio-format=\"mp3\"" 
-alias ls="ls -C -t -U -A -p --color=auto" 
-alias src="source ~/.config/zsh/.zshrc"
-alias phpcs="${GG_API}/lib/vendor/bin/phpcs"
-alias phpmd="${GG_API}/lib/vendor/bin/phpmd"
-alias cd-ew="cd ${GG_EW}" 
-alias cd-w="cd ${GG_WEB}" 
-alias cd-a="cd ${GG_API}"
+alias ls="eza --icons --sort=modified --group-directories-first"
+alias ll="eza -l --git --icons --sort=modified --group-directories-first"
+alias src="source ~/.zshrc"
+alias lg="lazygit"
+alias wiki="cd ~/personal/wiki && uv run app.py"
+alias wikiq="cd ~/personal/wiki && uv run search.py"
+alias windex="cd ~/personal/wiki && uv run search.py index"
 
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# --- Git ---
+alias gs="git status -s"
+alias ga="git add"
+alias gc="git commit"
+alias gp="git push"
+alias gl="git log --oneline --graph --decorate -20"
+alias gd="git diff"
+alias gco="git checkout"
+alias gb="git branch"
 
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init --path)"
+# --- Tmux ---
+alias t="tmux attach 2>/dev/null || tmux new -s main"
+alias tl="tmux ls"
+tn() { tmux new -s "${1:-main}" }
+ta() { tmux attach -t "$1" }
 
-if [ -f '/Users/sf/y/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/sf/y/google-cloud-sdk/path.zsh.inc'; fi
-if [ -f '/Users/sf/y/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/sf/y/google-cloud-sdk/completion.zsh.inc'; fi
+# --- uv ---
+alias uvr="uv run"
+alias uvi="uv pip install"
+alias uvs="uv sync"
 
+# --- GPU servers ---
+alias bqa1="ssh cv-gpu-2@bqa1"
+alias bqa3="ssh cv-gpu-2@bqa3"
+
+# --- ML ---
+alias gpu="watch -n 1 nvidia-smi"
+
+# --- Misc ---
+REPORTTIME=5  # print time for commands taking >5s
+
+# --- Plugins (load last) ---
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-# gh repo create merch --public --source=. --remote=origin --push
-export PATH="/Users/sylvanfranklin/.bun/bin:$PATH"
-export PATH="$HOME/.config/emacs/bin/:$PATH"
-
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+bindkey '^ ' autosuggest-accept  # ctrl+space accepts suggestion
+source /opt/homebrew/share/zsh-history-substring-search/zsh-history-substring-search.zsh
+bindkey '^[[A' history-substring-search-up    # up arrow
+bindkey '^[[B' history-substring-search-down  # down arrow

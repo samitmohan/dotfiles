@@ -14,6 +14,8 @@ vim.opt.termguicolors = true
 vim.opt.undofile = true
 vim.opt.number = true
 
+vim.keymap.set("i", "jk", "<Esc>")
+
 vim.pack.add({
 	{ src = "https://github.com/vague2k/vague.nvim" },
 	{ src = "https://github.com/chentoast/marks.nvim" },
@@ -57,7 +59,7 @@ require "marks".setup {
 }
 
 vim.api.nvim_create_autocmd('FileType', {
-	pattern = { 'svelte', 'markdown', 'lua', 'rust', 'typst', 'typescript', 'javascript', 'c', 'cpp', 'glsl', 'zig', 'python', "typescriptreact", "react", },
+	pattern = { 'svelte', 'lua', 'rust', 'typst', 'typescript', 'javascript', 'c', 'cpp', 'python', "typescriptreact", "react" },
 	callback = function() vim.treesitter.start() end,
 })
 
@@ -109,9 +111,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
 	callback = function(args)
 		local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
 		if client:supports_method('textDocument/completion') then
-			-- Optional: trigger autocompletion on EVERY keypress. May be slow!
-			local chars = {}; for i = 32, 126 do table.insert(chars, string.char(i)) end
-			client.server_capabilities.completionProvider.triggerCharacters = chars
 			vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
 		end
 	end,
@@ -122,15 +121,14 @@ vim.cmd [[set completeopt+=menuone,noselect,popup]]
 vim.lsp.enable({
 	"lua_ls", "cssls", "svelte", "tinymist",
 	"rust_analyzer", "clangd", "ruff",
-	"glsl_analyzer", "haskell-language-server", "hlint",
-	"intelephense", "tailwindcss", "ts_ls",
-	"emmet_language_server", "emmet_ls", "solargraph", "zls", "pyright"
+	"tailwindcss", "ts_ls",
+	"emmet_language_server", "pyright"
 })
 
 require("oil").setup({
 	lsp_file_methods = {
 		enabled = true,
-		timeout_ms = 1000,
+		timeout_ms = 500,
 		autosave_changes = true,
 	},
 	columns = {
@@ -210,8 +208,6 @@ local opts = { noremap = true, silent = true }
 map("n", "gh", "0", { desc = "Jump: Start of line" })
 vim.keymap.set("n", "yag", ":%y<CR>", { noremap = true, silent = true })
 vim.keymap.set("n", "vag", "ggVG", { noremap = true, silent = true })
-vim.keymap.set("n", "n", "nzzzv")
-vim.keymap.set("n", "N", "Nzzzv")
 vim.keymap.set("v", "<", "<gv", opts)
 vim.keymap.set("v", ">", ">gv", opts)
 vim.keymap.set("n", "<ESC>", ":nohlsearch<CR>", { noremap = true, silent = true })

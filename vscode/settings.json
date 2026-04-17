@@ -1,0 +1,65 @@
+{
+  "chat.agent.enabled": false,
+
+  // --- Vim ---
+  "vim.easymotion": true,
+  "vim.incsearch": true,
+  "vim.useSystemClipboard": true,
+  "vim.useCtrlKeys": true,
+  "vim.hlsearch": true,
+  "vim.insertModeKeyBindings": [
+    {
+      "before": ["j", "k"],
+      "after": ["<Esc>"]
+    }
+  ],
+  "vim.normalModeKeyBindingsNonRecursive": [
+    {
+      "before": ["<leader>", "d"],
+      "after": ["d", "d"]
+    },
+    {
+      "before": ["<C-n>"],
+      "commands": [":nohl"]
+    },
+    {
+      "before": ["K"],
+      "commands": ["lineBreakInsert"],
+      "silent": true
+    }
+  ],
+  "vim.leader": "<space>",
+  "vim.handleKeys": {
+    "<C-a>": false,
+    "<C-f>": false
+  },
+
+  // --- Editor: strip visual noise ---
+  "editor.minimap.enabled": false,
+  "editor.scrollBeyondLastLine": false,
+  "editor.folding": false,
+  "editor.guides.indentation": false,
+  "editor.overviewRulerLanes": 0,
+  "editor.stickyScroll.enabled": false,
+  "editor.renderWhitespace": "none",
+  "editor.hover.delay": 1500,
+  "breadcrumbs.enabled": false,
+  "workbench.activityBar.location": "top",
+  "workbench.editor.enablePreview": false,
+  "workbench.startupEditor": "none",
+  "workbench.layoutControl.enabled": false,
+  "workbench.tips.enabled": false,
+  "workbench.editor.tabSizing": "shrink",
+  "editor.renderLineHighlight": "none",
+
+  // --- Font (Theo) ---
+  "editor.fontFamily": "Monaspace Radon",
+  "editor.fontSize": 14,
+
+  "accessibility.signalOptions.volume": 0,
+  "window.commandCenter": false,
+  "workbench.settings.applyToAllProfiles": [
+
+  ],
+  // remove inline highlight for code (speciifc line that i am on shouldnt but highlighted / in grey)
+}
