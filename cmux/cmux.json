@@ -1,0 +1,235 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manaflow-ai/cmux/main/web/data/cmux.schema.json",
+  "schemaVersion": 1,
+
+  // This file uses JSON with comments (JSONC).
+  // Uncomment and edit any setting to make it file-managed.
+  // Remove a setting to fall back to the value saved in Settings.
+  // cmux creates this template on launch when ~/.config/cmux/cmux.json is missing.
+  // Legacy settings.json files are read only as fallback for keys not present here.
+
+  //   "app" : {
+  //     "confirmQuit" : "always",
+  //     "newWorkspacePlacement" : "afterCurrent",
+  //     "commandPaletteSearchesAllSurfaces" : false,
+  //     "openSupportedFilesInCmux" : true,
+  //     "focusPaneOnFirstClick" : false,
+  //     "appearance" : "system",
+  //     "workspaceInheritWorkingDirectory" : true,
+  //     "appIcon" : "automatic",
+  //     "menuBarOnly" : false,
+  //     "keepWorkspaceOpenWhenClosingLastSurface" : false,
+  //     "language" : "system",
+  //     "reorderOnNotification" : true,
+  //     "warnBeforeClosingTabXButton" : false,
+  //     "hideTabCloseButton" : false,
+  //     "minimalMode" : false,
+  //     "sendAnonymousTelemetry" : true,
+  //     "warnBeforeClosingTab" : true,
+  //     "renameSelectsExistingName" : true,
+  //     "openMarkdownInCmuxViewer" : false,
+  //     "preferredEditor" : "",
+  //     "iMessageMode" : false
+  //   },
+
+  //   "terminal" : {
+  //     "resumeCommands" : [
+  // 
+  //     ],
+  //     "showScrollBar" : true,
+  //     "autoResumeAgentSessions" : true,
+  //     "copyOnSelect" : false,
+  //     "textBoxMaxLines" : 10
+  //   },
+
+  //   "notifications" : {
+  //     "dockBadge" : true,
+  //     "paneFlash" : true,
+  //     "hooksMode" : "append",
+  //     "showInMenuBar" : true,
+  //     "hooks" : [
+  // 
+  //     ],
+  //     "unreadPaneRing" : true,
+  //     "customSoundFilePath" : "",
+  //     "sound" : "default",
+  //     "command" : ""
+  //   },
+
+  //   "sidebar" : {
+  //     "showNotificationMessage" : true,
+  //     "openPullRequestLinksInCmuxBrowser" : true,
+  //     "branchLayout" : "vertical",
+  //     "watchGitStatus" : true,
+  //     "makePullRequestsClickable" : true,
+  //     "showSSH" : true,
+  //     "showPorts" : true,
+  //     "showLog" : true,
+  //     "showCustomMetadata" : true,
+  //     "showPullRequests" : true,
+  //     "showProgress" : true,
+  //     "hideAllDetails" : false,
+  //     "showBranchDirectory" : true,
+  //     "openPortLinksInCmuxBrowser" : true,
+  //     "showWorkspaceDescription" : true
+  //   },
+
+  //   "workspaceColors" : {
+  //     "selectionColor" : null,
+  //     "colors" : {
+  //       "Orange" : "#A04000",
+  //       "Crimson" : "#922B21",
+  //       "Amber" : "#7D6608",
+  //       "Olive" : "#4A5C18",
+  //       "Green" : "#196F3D",
+  //       "Blue" : "#1565C0",
+  //       "Magenta" : "#AD1457",
+  //       "Rose" : "#880E4F",
+  //       "Charcoal" : "#3E4B5E",
+  //       "Indigo" : "#283593",
+  //       "Navy" : "#1A5276",
+  //       "Teal" : "#006B6B",
+  //       "Purple" : "#6A1B9A",
+  //       "Brown" : "#7B3F00",
+  //       "Aqua" : "#0E6B8C",
+  //       "Red" : "#C0392B"
+  //     },
+  //     "notificationBadgeColor" : null,
+  //     "indicatorStyle" : "leftRail"
+  //   },
+
+  //   "sidebarAppearance" : {
+  //     "tintOpacity" : 0.17999999999999999,
+  //     "lightModeTintColor" : null,
+  //     "matchTerminalBackground" : false,
+  //     "darkModeTintColor" : null,
+  //     "tintColor" : "#000000"
+  //   },
+
+  //   "automation" : {
+  //     "suppressSubagentNotifications" : true,
+  //     "socketControlMode" : "cmuxOnly",
+  //     "socketPassword" : "",
+  //     "claudeBinaryPath" : "",
+  //     "ripgrepBinaryPath" : "",
+  //     "cursorIntegration" : true,
+  //     "geminiIntegration" : true,
+  //     "claudeCodeIntegration" : true,
+  //     "portBase" : 9100,
+  //     "portRange" : 10
+  //   },
+
+  //   "browser" : {
+  //     "theme" : "system",
+  //     "hiddenWebViewDiscardDelaySeconds" : 300,
+  //     "urlsToAlwaysOpenExternally" : [
+  // 
+  //     ],
+  //     "defaultSearchEngine" : "google",
+  //     "insecureHttpHostsAllowedInEmbeddedBrowser" : [
+  //       "localhost",
+  //       "*.localhost",
+  //       "127.0.0.1",
+  //       "::1",
+  //       "0.0.0.0",
+  //       "*.localtest.me"
+  //     ],
+  //     "showSearchSuggestions" : true,
+  //     "hostsToOpenInEmbeddedBrowser" : [
+  // 
+  //     ],
+  //     "discardHiddenWebViews" : true,
+  //     "interceptTerminalOpenCommandInCmuxBrowser" : true,
+  //     "showImportHintOnBlankTabs" : true,
+  //     "openTerminalLinksInCmuxBrowser" : true,
+  //     "reactGrabVersion" : "0.1.29"
+  //   },
+
+  //   "shortcuts" : {
+  //     "bindings" : {
+  //       "markOldestUnreadAndJumpNext" : "cmd+ctrl+u",
+  //       "splitDown" : "cmd+shift+d",
+  //       "globalSearch" : "cmd+opt+f",
+  //       "openFolder" : "cmd+o",
+  //       "focusLeft" : "cmd+opt+←",
+  //       "focusDown" : "cmd+opt+↓",
+  //       "newWindow" : "cmd+shift+n",
+  //       "toggleTerminalCopyMode" : "cmd+shift+m",
+  //       "focusBrowserAddressBar" : "cmd+l",
+  //       "toggleFullScreen" : "cmd+ctrl+f",
+  //       "commandPaletteNext" : "ctrl+n",
+  //       "goToWorkspace" : "cmd+p",
+  //       "openSettings" : "cmd+,",
+  //       "closeWorkspace" : "cmd+shift+w",
+  //       "editWorkspaceDescription" : "cmd+opt+e",
+  //       "splitRight" : "cmd+d",
+  //       "newTab" : "cmd+n",
+  //       "renameTab" : "cmd+r",
+  //       "renameWorkspace" : "cmd+shift+r",
+  //       "browserReload" : "cmd+r",
+  //       "splitBrowserDown" : "cmd+shift+opt+d",
+  //       "browserZoomIn" : "cmd+=",
+  //       "openBrowser" : "cmd+shift+l",
+  //       "commandPalette" : "cmd+shift+p",
+  //       "focusRightSidebar" : "cmd+shift+e",
+  //       "browserZoomOut" : "cmd+-",
+  //       "find" : "cmd+f",
+  //       "prevSidebarTab" : "cmd+ctrl+[",
+  //       "toggleUnread" : "cmd+opt+u",
+  //       "prevSurface" : "cmd+shift+[",
+  //       "triggerFlash" : "cmd+shift+h",
+  //       "splitBrowserRight" : "cmd+opt+d",
+  //       "closeWindow" : "cmd+ctrl+w",
+  //       "commandPalettePrevious" : "ctrl+p",
+  //       "sendFeedback" : "",
+  //       "focusUp" : "cmd+opt+↑",
+  //       "hideFind" : "cmd+shift+opt+f",
+  //       "showBrowserJavaScriptConsole" : "cmd+opt+c",
+  //       "focusTextBoxInput" : "cmd+shift+a",
+  //       "findInDirectory" : "cmd+shift+f",
+  //       "reopenPreviousSession" : "cmd+shift+o",
+  //       "reopenClosedBrowserPanel" : "cmd+shift+t",
+  //       "showNotifications" : "cmd+i",
+  //       "closeTab" : "cmd+w",
+  //       "saveFilePreview" : "cmd+s",
+  //       "toggleFileExplorer" : "cmd+opt+b",
+  //       "nextSidebarTab" : "cmd+ctrl+]",
+  //       "equalizeSplits" : "cmd+ctrl+=",
+  //       "findNext" : "cmd+g",
+  //       "findPrevious" : "cmd+opt+g",
+  //       "jumpToUnread" : "cmd+shift+u",
+  //       "toggleSidebar" : "cmd+b",
+  //       "toggleSplitZoom" : "cmd+shift+\r",
+  //       "attachTextBoxFile" : "cmd+shift+opt+a",
+  //       "showHideAllWindows" : "cmd+opt+ctrl+.",
+  //       "toggleBrowserDeveloperTools" : "cmd+opt+i",
+  //       "focusRight" : "cmd+opt+→",
+  //       "selectSurfaceByNumber" : "ctrl+1",
+  //       "closeOtherTabsInPane" : "cmd+opt+t",
+  //       "toggleReactGrab" : "cmd+shift+g",
+  //       "reloadConfiguration" : "cmd+shift+,",
+  //       "selectWorkspaceByNumber" : "cmd+1",
+  //       "useSelectionForFind" : "cmd+e",
+  //       "browserZoomReset" : "cmd+0",
+  //       "quit" : "cmd+q",
+  //       "nextSurface" : "cmd+shift+]",
+  //       "newSurface" : "cmd+t",
+  //       "browserBack" : "cmd+[",
+  //       "browserForward" : "cmd+]"
+  //     }
+  //   },
+  "shortcuts" : {
+    "bindings" : {
+      // cmd+p is released to the terminal so ghostty can send CSI-u to nvim for
+      // the directory-scoped telescope picker. cmd+t stays with cmux (new tab);
+      // the nvim file tree is on ctrl+t, which needs no app-level chord at all.
+      "goToWorkspace" : "cmd+ctrl+p",
+      // cmd+r (run file) and cmd+b (file tree) go to nvim the same way, as the
+      // VSCode keys. cmd+ctrl+r was taken (canvasRevealFocusedPane).
+      "renameTab" : "cmd+opt+r",
+      // cmd+shift+r goes to nvim (timed run); Samit never renames workspaces
+      "renameWorkspace" : "cmd+opt+shift+r",
+      "toggleSidebar" : "cmd+ctrl+b"
+    }
+  }
+}

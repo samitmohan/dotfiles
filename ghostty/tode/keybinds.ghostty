@@ -1,0 +1,2 @@
+# written by tode --shortcut-setup — frees the chords the editor needs from ghostty
+keybind = ctrl+shift+tab=esc:[27;6;9~

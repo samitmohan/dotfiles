@@ -1,0 +1,68 @@
+# Ghostty config
+# Reload in-app: cmd+shift+, (or restart ghostty)
+# List all options: ghostty +show-config --default --docs
+
+# --- Font (bare, hotz-style) ---
+font-family = "DroidSansM Nerd Font Mono"
+font-size = 14
+
+# --- Theme: geohot's "boring" theme ---
+# themes/geohot-boring: his alacritty.toml colors from
+# github.com/geohot/omarchy-boring-theme, pure black background. nvim runs
+# VSCode Dark Modern colors (his vscode.json) with no background on top. The
+# old xterm look (his 2013 .Xresources) is still in themes/samit-dark.
+theme = geohot-boring
+
+# --- Transparency (off, full opacity) ---
+background-opacity = 1.0
+background-blur-radius = 0
+
+# --- Window (tight padding) ---
+window-padding-x = 4
+window-padding-y = 4
+window-padding-balance = true
+window-save-state = always
+macos-titlebar-style = transparent
+macos-option-as-alt = true
+
+# --- Cursor ---
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = cursor,sudo,title
+mouse-hide-while-typing = true
+
+# --- Scrollback ---
+scrollback-limit = 100000
+
+# --- Behavior ---
+copy-on-select = clipboard
+confirm-close-surface = false
+clipboard-read = allow
+clipboard-write = allow
+clipboard-paste-protection = false
+bell-features = no-system,no-audio,attention,title
+
+# --- Quick terminal (global drop-down) ---
+keybind = global:cmd+grave_accent=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-animation-duration = 0.15
+quick-terminal-screen = main
+
+# --- Font size ---
+keybind = cmd+plus=increase_font_size:1
+keybind = cmd+minus=decrease_font_size:1
+keybind = cmd+zero=reset_font_size
+
+# --- Editor chords (CSI-u, decoded by nvim as <D-key>) ---
+# VSCode keys for nvim. cmux had cmd+r and cmd+b; ~/.config/cmux/cmux.json moves
+# its rename-tab to cmd+opt+r and sidebar to cmd+ctrl+b. cmd+t stays with cmux.
+keybind = super+p=csi:112;9u
+keybind = super+r=csi:114;9u
+keybind = super+shift+r=csi:114;10u
+keybind = super+b=csi:98;9u
+keybind = super+s=csi:115;9u
+keybind = super+slash=csi:47;9u
+keybind = super+enter=csi:13;9u
+
+# Splits/tabs intentionally omitted - use tmux.
+config-file = ?tode/keybinds.ghostty
