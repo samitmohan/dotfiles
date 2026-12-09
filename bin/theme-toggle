@@ -1,0 +1,14 @@
+#!/bin/sh
+# Cmd+Shift+K: flip cmux and every running nvim between dark (geohot-boring,
+# vscode Dark Modern) and light (ecnerwala's solarized light, solarized8).
+# The mode lives in one file; nvim reads it on start and on SIGUSR1 (nvim/lua/theme.lua).
+state="${XDG_STATE_HOME:-$HOME/.local/state}/theme"
+if [ "$(cat "$state" 2>/dev/null)" = light ]; then
+  mode=dark theme=geohot-boring
+else
+  mode=light theme=ecnerwala-solarized-light
+fi
+mkdir -p "$(dirname "$state")" && echo "$mode" > "$state"
+cmux themes set "$theme" > /dev/null
+pkill -USR1 -x nvim
+exit 0

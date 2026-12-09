@@ -69,7 +69,8 @@ pid, fd = pty.fork()
 if pid == 0:
     os.chdir(tmp)
     os.environ.update(
-        COLUMNS=str(COLS), LINES=str(ROWS), TERM="xterm-256color", COLORTERM="truecolor"
+        COLUMNS=str(COLS), LINES=str(ROWS), TERM="xterm-256color", COLORTERM="truecolor",
+        XDG_STATE_HOME=tmp,  # no theme file: the dark look, even while Samit is in light mode
     )
     os.execvp("nvim", ["nvim", src, "-c", "call cursor(3, 9)", "-c", dump])  # on `self`
 

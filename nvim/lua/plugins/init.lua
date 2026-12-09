@@ -15,9 +15,11 @@ return {
         -- middle section draws on it
         group_overrides = { StatusLine = { bg = "NONE" } },
       })
-      vim.cmd.colorscheme("vscode")
+      require("theme").apply() -- vscode, or solarized8 in light mode (lua/theme.lua)
     end,
   },
+  -- Light mode (Cmd+Shift+K): ecnerwala's solarized8, loaded on :colorscheme
+  { "lifepillar/vim-solarized8", branch = "neovim", lazy = true },
 
   -- Status bar along the bottom, VSCode-style: mode, branch, diagnostics, file, position
   {
@@ -27,7 +29,7 @@ return {
       options = {
         -- vscode.nvim's theme; with transparent on, the middle bar has no
         -- background, so it sits on the terminal's black
-        theme = "vscode",
+        theme = require("theme").lualine(), -- solarized_light in light mode
         globalstatus = true,
         icons_enabled = false,
         component_separators = "|",

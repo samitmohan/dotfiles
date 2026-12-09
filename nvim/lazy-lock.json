@@ -19,5 +19,6 @@
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "snacks.nvim": { "branch": "main", "commit": "997300fbdfe5996eb6989c927df1ea064937406d" },
   "telescope.nvim": { "branch": "master", "commit": "5255aa27c422de944791318024167ad5d40aad20" },
+  "vim-solarized8": { "branch": "neovim", "commit": "1d05915cc9050ce1a8a6b94d8c2e48ead197c756" },
   "vscode.nvim": { "branch": "main", "commit": "a2aee499c7276228956eee6313b60639ea37a741" }
 }

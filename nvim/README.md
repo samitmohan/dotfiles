@@ -29,6 +29,7 @@ Leader is `Space`. `<leader>fk` searches every key mapping.
 | Cmd+R | `<leader>rr` | Run file in the cmux run pane |
 | Cmd+Shift+R | | Run file, timed (shell `time` on the run only; `%run -t` inside ipython) |
 | | `:!uv add --script % --python 3.12 <pkg>` | Declare a package the script needs; Cmd+R then runs on exactly what the file declares |
+| Cmd+Shift+K | | Light/dark for cmux and every nvim (ecnerwala's solarized light) |
 | Cmd+Enter | `<leader>rc` | Run `# %%` cell or selection in ipython |
 | | `<leader>rp`, `:RunPane` | Pick which cmux pane runs code |
 | F12 | `gd` | Go to definition |

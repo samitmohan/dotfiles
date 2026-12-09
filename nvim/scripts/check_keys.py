@@ -28,6 +28,12 @@ src = os.path.join(tmp, "k.py")
 log = os.path.join(tmp, "result.json")
 with open(src, "w") as f:
     f.write("x = 1\ny  =  2\n")
+# Cmd+Shift+K runs `theme-toggle` off PATH; this fake one only leaves a mark,
+# so the check never flips the real cmux theme
+fake = os.path.join(tmp, "theme-toggle")
+with open(fake, "w") as f:
+    f.write(f"#!/bin/sh\ntouch {tmp}/toggled\n")
+os.chmod(fake, 0o755)
 
 stub = (
     "lua _G.HITS = {}; package.loaded.runner = setmetatable({}, "
@@ -44,6 +50,7 @@ dump = (
 pid, fd = pty.fork()
 if pid == 0:
     os.chdir(tmp)  # neo-tree asks to change cwd for files outside it
+    os.environ["PATH"] = tmp + ":" + os.environ["PATH"]
     os.execvp("nvim", ["nvim", src, "-c", stub, "-c", dump])
 fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 140, 0, 0))
 
@@ -67,6 +74,7 @@ chords = [
     ("<D-S-r> timed run", b"\x1b[114;10u"),
     ("<D-CR> run cell", b"\x1b[13;9u"),
     ("<D-b> file tree", b"\x1b[98;9u"),
+    ("<D-S-k> light/dark", b"\x1b[107;10u"),
 ]
 for _, seq in chords:
     os.write(fd, seq)
@@ -85,6 +93,7 @@ checks = {
     "<D-S-r> timed run": "run_file:time" in res["hits"],
     "<D-CR> run cell": "send_cell" in res["hits"],
     "<D-b> file tree": "neo-tree" in res["fts"],
+    "<D-S-k> runs theme-toggle": os.path.exists(os.path.join(tmp, "toggled")),
 }
 for name, ok in checks.items():
     print(f"{'ok  ' if ok else 'FAIL'} {name}")

@@ -80,6 +80,11 @@ vim.keymap.set({ "n", "i", "x" }, "<D-s>", "<cmd>update<cr>", { desc = "Save" })
 vim.keymap.set("n", "<D-/>", "gcc", { remap = true, desc = "Toggle comment" })
 vim.keymap.set("x", "<D-/>", "gc", { remap = true, desc = "Toggle comment" })
 
+-- Cmd+Shift+K: light/dark for cmux and every nvim (lua/theme.lua)
+vim.keymap.set({ "n", "i" }, "<D-S-k>", function() vim.system({ "theme-toggle" }) end, { desc = "Toggle light/dark" })
+-- nested: lazy.nvim loads solarized8 from a ColorSchemePre autocmd, which would not fire inside this one
+vim.api.nvim_create_autocmd("Signal", { pattern = "SIGUSR1", nested = true, callback = function() require("theme").apply() end })
+
 -- Code runner into a cmux pane (lua/runner.lua). Cmd+R runs the file,
 -- Cmd+Enter sends the `# %%` cell (or the selection) to ipython.
 local runner = function(fn) return function() require("runner")[fn]() end end

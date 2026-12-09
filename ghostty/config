@@ -63,6 +63,8 @@ keybind = super+b=csi:98;9u
 keybind = super+s=csi:115;9u
 keybind = super+slash=csi:47;9u
 keybind = super+enter=csi:13;9u
+# cmd+shift+k: light/dark (theme-toggle); nvim maps <D-S-k>, zsh binds it in .zshrc
+keybind = super+shift+k=csi:107;10u
 
 # Splits/tabs intentionally omitted - use tmux.
 config-file = ?tode/keybinds.ghostty
